@@ -19,9 +19,50 @@
                 </a>
             </div>
             <div class="col-6 text-right">
-                <button class="btn btn-sm nfx-pri-btn">Add Movie</button>
+                <button id="showModalBtn" type="button" class="btn btn-sm nfx-pri-btn">Add Movie</button>
             </div>
         </div>
+    </div>
+
+    <div class="backDrop closeModal" id="backDrop"></div>
+    <div class="movieModal" id="movieModal">
+        <form> 
+            <div class="card">
+                <div class="card-header">
+                    <h3>
+                        Add Movie
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <div class="form-group">
+                        <label for="MovieName"> Movie Name </label>
+                        <input type="text" id="MovieName" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="MovieImage"> Movie Image URL </label>
+                        <input type="text" id="MovieImage" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="MovieDescription"> Movie Description </label>
+                        <textarea rows="4" id="MovieDescription" class="form-control" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="MovieRating"> Movie Rating</label>
+                        <select name="" id="MovieRating" class="form-control">
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <button class="btn btn-sm nfx-sec-btn" type="submit">Add Movie</button>
+                    <button class="btn btn-sm nfx-pri-btn closeModal" type="button">Close</button>
+                </div>
+            </div>
+        </form>
     </div>
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
