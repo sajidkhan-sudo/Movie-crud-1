@@ -32,7 +32,7 @@
 
     <div class="backDrop closeModal" id="backDrop"></div>
     <div class="movieModal" id="movieModal">
-        <form> 
+        <form id="MovieForm"> 
             <div class="card">
                 <div class="card-header">
                     <h3>
@@ -64,7 +64,8 @@
                     </div>
                 </div>
                 <div class="card-footer d-flex justify-content-between">
-                    <button class="btn btn-sm nfx-sec-btn" type="submit">Add Movie</button>
+                    <button class="btn btn-sm nfx-sec-btn" type="submit" id="AddBtn">Add Movie</button>
+                    <button class="btn btn-sm nfx-sec-btn d-none" type="button" id="UpdateBtn">Update Movie</button>
                     <button class="btn btn-sm nfx-pri-btn closeModal" type="button">Close</button>
                 </div>
             </div>

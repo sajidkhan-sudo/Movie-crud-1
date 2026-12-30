@@ -4,6 +4,12 @@ const movieModal = document.getElementById("movieModal");
 const closeModal = document.querySelectorAll(".closeModal");
 const Moviecontainer = document.getElementById("MovieContainer");
 
+const MovieForm = document.getElementById("MovieForm");
+const MoviNameCtrl = document.getElementById("MovieName");
+const MovieImgCtrl = document.getElementById("MovieImage");
+const MoviDescriptionCtrl = document.getElementById("MovieDescription");
+const MovieRatingCtrl = document.getElementById("MovieRating");
+
 let MoviesArray = [];
 
 if (localStorage.getItem("MoviesArray")) {
@@ -14,6 +20,17 @@ function ontoggleModal() {
   backDrop.classList.toggle("active");
   movieModal.classList.toggle("active");
 }
+
+function setRatingClass (rating) {
+    if(rating >= 4) {
+        return  `badge-success`;
+    } else if(rating >= 3 && rating <= 4){
+        return `badge-warning`;
+    } else {
+        return `badge-danger`;
+    }
+}
+
 
 function RenderCards(cards) {
   let result = ``;
@@ -28,7 +45,7 @@ function RenderCards(cards) {
                             </h5>
                         </div>
                         <div class="col-2 text-right pr-0">
-                            <small class="badge badge-success MovieRating">${movie.MovieRating}</small>
+                            <small class="badge ${setRatingClass(movie.MovieRating)} MovieRating">${movie.MovieRating}</small>
                         </div>
                        </div>
                     </div>
@@ -58,8 +75,64 @@ function RenderCards(cards) {
   Moviecontainer.innerHTML = result;
 }
 
-RenderCards(MoviesArray)
+RenderCards(MoviesArray);
 
+function addCard(ele) {
+  ele.preventDefault();
+  let cardsObj = {
+    MovieID: crypto.randomUUID(),
+    MovieName: MoviNameCtrl.value,
+    MovieImg: MovieImgCtrl.value,
+    MovieDescription: MoviDescriptionCtrl.value,
+    MovieRating: MovieRatingCtrl.value,
+  };
+
+  MoviesArray.unshift(cardsObj);
+  localStorage.setItem("MoviesArray", JSON.stringify(MoviesArray));
+  MovieForm.reset();
+
+  let card = document.createElement("div");
+  card.className = `col-md-3 mb-4`;
+  card.id = cardsObj.MovieID;
+  card.innerHTML = `<div class="card movieCard">
+                    <div class="card-header">
+                       <div class="row">
+                        <div class="col-10">
+                            <h5>
+                              ${cardsObj.MovieName}
+                            </h5>
+                        </div>
+                        <div class="col-2 text-right pr-0">
+                            <small class="badge ${setRatingClass(cardsObj.MovieRating)} MovieRating">${cardsObj.MovieRating}</small>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <figure>
+                            <img 
+                            src="${cardsObj.MovieImg}"
+                            alt="${cardsObj.MovieName}"
+                            title="${cardsObj.MovieName}">
+                            <figcaption>
+                                <h6>
+                                    ${cardsObj.MovieName}
+                                </h6>
+                                <p>
+                                   ${cardsObj.MovieDescription}
+                                </p>
+                            </figcaption>
+                        </figure>
+                    </div>
+                    <div class="card-footer d-flex justify-content-between">
+                        <button class="btn btn-sm nfx-sec-btn" onclick="EditMovie(this)">Edit</button>
+                        <button class="btn btn-sm nfx-pri-btn" onclick="DeleteMovie(this)">Remove</button>
+                    </div>
+                </div>`;
+  Moviecontainer.prepend(card);  
+  ontoggleModal();      
+  swal.fire(`New Movie Added Successfully !!!`);        
+}
 
 closeModal.forEach((f) => f.addEventListener("click", ontoggleModal));
 showModalBtn.addEventListener("click", ontoggleModal);
+MovieForm.addEventListener('submit', addCard );
