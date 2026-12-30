@@ -9,6 +9,7 @@
     --primary-hove-color : #c11119;
     --sec-color : #212529;
     --color-white:#fff;
+    --color-dark:#000;
 }
 
 body{
@@ -75,6 +76,7 @@ body::after{
     background-color: var(--color-white);
     position: fixed;
     width: 60%;
+    top: 10%;
     left: 20%;
     display: none;
 }
@@ -99,6 +101,53 @@ body::after{
     display: block;
     animation: slideDown .3s ease-in-out;
 
+}
+
+.movieCard {
+    background-color: var(--color-dark);
+    color: var(--color-white);
+}
+
+.movieCard .card-header h5{
+    height: 32px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.movieCard .card-header .MovieRating {
+    font-size: 20px;
+}
+
+
+.movieCard figure {
+    height: 250px;
+    overflow: hidden;
+    margin: 0;
+    position: relative;
+}
+
+.movieCard figure img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.movieCard figure figcaption{
+    position: absolute;
+    top: 30%;
+    background-color: rgba(0, 0, 0, .7);
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    height: 70%;
+    transform: scale(0);
+    transition: all .4s ease-in-out;
+    overflow: scroll;
+}
+
+.movieCard:is(:hover,:focus,:active) figcaption {
+    transform: scale(1);
 }
 
 @keyframes slideDown {
