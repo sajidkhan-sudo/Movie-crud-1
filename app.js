@@ -10,6 +10,11 @@ const MovieImgCtrl = document.getElementById("MovieImage");
 const MoviDescriptionCtrl = document.getElementById("MovieDescription");
 const MovieRatingCtrl = document.getElementById("MovieRating");
 
+const AddBtn = document.getElementById('AddBtn');
+const UpdateBtn = document.getElementById('UpdateBtn');
+const FormHeading = document.getElementById('FormHeading');
+
+
 let MoviesArray = [];
 
 if (localStorage.getItem("MoviesArray")) {
@@ -19,7 +24,29 @@ if (localStorage.getItem("MoviesArray")) {
 function ontoggleModal() {
   backDrop.classList.toggle("active");
   movieModal.classList.toggle("active");
+  MovieForm.reset();
+  FormHeading.innerText = 'Add Movie';
+  AddBtn.classList.remove('d-none');
+  UpdateBtn.classList.add('d-none');    
 }
+
+function EditMovie(btn) {
+    ontoggleModal()
+
+    let EditID = btn.closest(".col-md-3").id;
+    let EditOBJ = MoviesArray.find( card => card.MovieID == EditID);
+    MoviNameCtrl.value = EditOBJ.MovieName;
+    MovieImgCtrl.value = EditOBJ.MovieImg;
+    MoviDescriptionCtrl.value = EditOBJ.MovieDescription;
+    MovieRatingCtrl.value = EditOBJ.MovieRating;
+
+    AddBtn.classList.add('d-none');
+    UpdateBtn.classList.remove('d-none');
+    FormHeading.innerText = "Update Movie"
+}
+
+
+
 
 function setRatingClass (rating) {
     if(rating >= 4) {
