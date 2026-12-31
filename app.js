@@ -37,8 +37,8 @@ function DeleteMovie(btn) {
     text: "You won't be able to revert this!",
     icon: "warning",
     showCancelButton: true,
-    confirmButtonColor: "#3085d6",
-    cancelButtonColor: "#d33",
+    confirmButtonColor: "#c11119",
+    cancelButtonColor: "#212529",
     confirmButtonText: "Yes, delete it!",
   }).then((result) => {
     if (result.isConfirmed) {
@@ -51,6 +51,7 @@ function DeleteMovie(btn) {
         title: "Deleted!",
         text: "Your file has been deleted.",
         icon: "success",
+        timer: 2000
       });
     }
   });
@@ -71,7 +72,11 @@ function UpdateMovie() {
   localStorage.setItem("MoviesArray", JSON.stringify(MoviesArray));
   RenderCards(MoviesArray);
   ontoggleModal();
-  swal.fire({ title: `Movie Updated Successfully !!`, timer: 2000 });
+  swal.fire({
+    title: `Movie Updated Successfully !!`,
+    icon : 'success',
+    timer: 2000 
+    });
 }
 
 function EditMovie(btn) {
@@ -198,7 +203,11 @@ function addCard(ele) {
                 </div>`;
   Moviecontainer.prepend(card);
   ontoggleModal();
-  swal.fire(`New Movie Added Successfully !!!`);
+  swal.fire({
+    title : `New Movie Added Successfully !!!`,
+    icon : 'success',
+    timer : 2000
+  });
 }
 
 closeModal.forEach((f) => f.addEventListener("click", ontoggleModal));
