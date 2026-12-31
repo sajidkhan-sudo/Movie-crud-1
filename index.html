@@ -11,7 +11,7 @@
 <body>
 
 
-    <div class="container pt-5">
+    <div class="container pt-4">
         <div class="row">
             <div class="col-6">
                 <a href="index.html" class="logo">
@@ -24,12 +24,18 @@
         </div>
     </div>
 
+    <div class="container-fluid mt-3">
+        <div class="row" id="MovieContainer">
+           
+        </div>
+    </div>
+
     <div class="backDrop closeModal" id="backDrop"></div>
     <div class="movieModal" id="movieModal">
-        <form> 
+        <form id="MovieForm"> 
             <div class="card">
                 <div class="card-header">
-                    <h3>
+                    <h3 id="FormHeading">
                         Add Movie
                     </h3>
                 </div>
@@ -58,7 +64,8 @@
                     </div>
                 </div>
                 <div class="card-footer d-flex justify-content-between">
-                    <button class="btn btn-sm nfx-sec-btn" type="submit">Add Movie</button>
+                    <button class="btn btn-sm nfx-sec-btn" type="submit" id="AddBtn">Add Movie</button>
+                    <button class="btn btn-sm nfx-sec-btn d-none" type="button" id="UpdateBtn">Update Movie</button>
                     <button class="btn btn-sm nfx-pri-btn closeModal" type="button">Close</button>
                 </div>
             </div>
