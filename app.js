@@ -10,10 +10,9 @@ const MovieImgCtrl = document.getElementById("MovieImage");
 const MoviDescriptionCtrl = document.getElementById("MovieDescription");
 const MovieRatingCtrl = document.getElementById("MovieRating");
 
-const AddBtn = document.getElementById('AddBtn');
-const UpdateBtn = document.getElementById('UpdateBtn');
-const FormHeading = document.getElementById('FormHeading');
-
+const AddBtn = document.getElementById("AddBtn");
+const UpdateBtn = document.getElementById("UpdateBtn");
+const FormHeading = document.getElementById("FormHeading");
 
 let MoviesArray = [];
 
@@ -25,59 +24,81 @@ function ontoggleModal() {
   backDrop.classList.toggle("active");
   movieModal.classList.toggle("active");
   MovieForm.reset();
-  FormHeading.innerText = 'Add Movie';
-  AddBtn.classList.remove('d-none');
-  UpdateBtn.classList.add('d-none');    
+  FormHeading.innerText = "Add Movie";
+  AddBtn.classList.remove("d-none");
+  UpdateBtn.classList.add("d-none");
 }
 
-function UpdateMovie(){
-    let UpdatedId = localStorage.getItem('editId');
-    let UpdatedOBJ = {
+function DeleteMovie(btn) {
+  let DeleteID = btn.closest(".col-md-3").id;
+
+  Swal.fire({
+    title: "Are you sure?",
+    text: "You won't be able to revert this!",
+    icon: "warning",
+    showCancelButton: true,
+    confirmButtonColor: "#3085d6",
+    cancelButtonColor: "#d33",
+    confirmButtonText: "Yes, delete it!",
+  }).then((result) => {
+    if (result.isConfirmed) {
+      let DeleteOBJ = MoviesArray.findIndex((f) => f.MovieID == DeleteID);
+      MoviesArray.splice(DeleteOBJ, 1);
+      localStorage.setItem("MoviesArray", JSON.stringify(MoviesArray));
+      let ui = document.getElementById(DeleteID);
+      ui.remove();
+      Swal.fire({
+        title: "Deleted!",
+        text: "Your file has been deleted.",
+        icon: "success",
+      });
+    }
+  });
+}
+
+function UpdateMovie() {
+  let UpdatedId = localStorage.getItem("editId");
+  let UpdatedOBJ = {
     MovieID: UpdatedId,
     MovieName: MoviNameCtrl.value,
     MovieImg: MovieImgCtrl.value,
     MovieDescription: MoviDescriptionCtrl.value,
     MovieRating: MovieRatingCtrl.value,
-    }
+  };
 
-    let index = MoviesArray.findIndex( i => i.MovieID == UpdatedId);
-    MoviesArray[index] = UpdatedOBJ;
-    localStorage.setItem('MoviesArray', JSON.stringify(MoviesArray));
-    RenderCards(MoviesArray);
-    ontoggleModal();
-    swal.fire({  title : `Movie Updated Successfully !!`, timer: 2000})
+  let index = MoviesArray.findIndex((i) => i.MovieID == UpdatedId);
+  MoviesArray[index] = UpdatedOBJ;
+  localStorage.setItem("MoviesArray", JSON.stringify(MoviesArray));
+  RenderCards(MoviesArray);
+  ontoggleModal();
+  swal.fire({ title: `Movie Updated Successfully !!`, timer: 2000 });
 }
-
 
 function EditMovie(btn) {
-    ontoggleModal()
+  ontoggleModal();
 
-    let EditID = btn.closest(".col-md-3").id;
-    localStorage.setItem('editId' , EditID);
-    let EditOBJ = MoviesArray.find( card => card.MovieID == EditID);
-    MoviNameCtrl.value = EditOBJ.MovieName;
-    MovieImgCtrl.value = EditOBJ.MovieImg;
-    MoviDescriptionCtrl.value = EditOBJ.MovieDescription;
-    MovieRatingCtrl.value = EditOBJ.MovieRating;
+  let EditID = btn.closest(".col-md-3").id;
+  localStorage.setItem("editId", EditID);
+  let EditOBJ = MoviesArray.find((card) => card.MovieID == EditID);
+  MoviNameCtrl.value = EditOBJ.MovieName;
+  MovieImgCtrl.value = EditOBJ.MovieImg;
+  MoviDescriptionCtrl.value = EditOBJ.MovieDescription;
+  MovieRatingCtrl.value = EditOBJ.MovieRating;
 
-    AddBtn.classList.add('d-none');
-    UpdateBtn.classList.remove('d-none');
-    FormHeading.innerText = "Update Movie"
+  AddBtn.classList.add("d-none");
+  UpdateBtn.classList.remove("d-none");
+  FormHeading.innerText = "Update Movie";
 }
 
-
-
-
-function setRatingClass (rating) {
-    if(rating > 4) {
-        return  `badge-success`;
-    } else if(rating >= 3 && rating <= 4){
-        return `badge-warning`;
-    } else {
-        return `badge-danger`;
-    }
+function setRatingClass(rating) {
+  if (rating > 4) {
+    return `badge-success`;
+  } else if (rating >= 3 && rating <= 4) {
+    return `badge-warning`;
+  } else {
+    return `badge-danger`;
+  }
 }
-
 
 function RenderCards(arr) {
   let result = ``;
@@ -175,12 +196,12 @@ function addCard(ele) {
                         <button class="btn btn-sm nfx-pri-btn" onclick="DeleteMovie(this)">Remove</button>
                     </div>
                 </div>`;
-  Moviecontainer.prepend(card);  
-  ontoggleModal();      
-  swal.fire(`New Movie Added Successfully !!!`);        
+  Moviecontainer.prepend(card);
+  ontoggleModal();
+  swal.fire(`New Movie Added Successfully !!!`);
 }
 
 closeModal.forEach((f) => f.addEventListener("click", ontoggleModal));
 showModalBtn.addEventListener("click", ontoggleModal);
-MovieForm.addEventListener('submit', addCard );
-UpdateBtn.addEventListener('click', UpdateMovie);
+MovieForm.addEventListener("submit", addCard);
+UpdateBtn.addEventListener("click", UpdateMovie);
