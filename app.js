@@ -30,10 +30,30 @@ function ontoggleModal() {
   UpdateBtn.classList.add('d-none');    
 }
 
+function UpdateMovie(){
+    let UpdatedId = localStorage.getItem('editId');
+    let UpdatedOBJ = {
+    MovieID: UpdatedId,
+    MovieName: MoviNameCtrl.value,
+    MovieImg: MovieImgCtrl.value,
+    MovieDescription: MoviDescriptionCtrl.value,
+    MovieRating: MovieRatingCtrl.value,
+    }
+
+    let index = MoviesArray.findIndex( i => i.MovieID == UpdatedId);
+    MoviesArray[index] = UpdatedOBJ;
+    localStorage.setItem('MoviesArray', JSON.stringify(MoviesArray));
+    RenderCards(MoviesArray);
+    ontoggleModal();
+    swal.fire({  title : `Movie Updated Successfully !!`, timer: 2000})
+}
+
+
 function EditMovie(btn) {
     ontoggleModal()
 
     let EditID = btn.closest(".col-md-3").id;
+    localStorage.setItem('editId' , EditID);
     let EditOBJ = MoviesArray.find( card => card.MovieID == EditID);
     MoviNameCtrl.value = EditOBJ.MovieName;
     MovieImgCtrl.value = EditOBJ.MovieImg;
@@ -49,7 +69,7 @@ function EditMovie(btn) {
 
 
 function setRatingClass (rating) {
-    if(rating >= 4) {
+    if(rating > 4) {
         return  `badge-success`;
     } else if(rating >= 3 && rating <= 4){
         return `badge-warning`;
@@ -59,10 +79,10 @@ function setRatingClass (rating) {
 }
 
 
-function RenderCards(cards) {
+function RenderCards(arr) {
   let result = ``;
-  cards.forEach((movie) => {
-    result += ` <div class="col-md-3 mb-4-" id="${movie.MovieID}">
+  arr.forEach((movie) => {
+    result += ` <div class="col-md-3" id="${movie.MovieID}">
                 <div class="card movieCard">
                     <div class="card-header">
                        <div class="row">
@@ -119,7 +139,7 @@ function addCard(ele) {
   MovieForm.reset();
 
   let card = document.createElement("div");
-  card.className = `col-md-3 mb-4`;
+  card.className = `col-md-3`;
   card.id = cardsObj.MovieID;
   card.innerHTML = `<div class="card movieCard">
                     <div class="card-header">
@@ -163,3 +183,4 @@ function addCard(ele) {
 closeModal.forEach((f) => f.addEventListener("click", ontoggleModal));
 showModalBtn.addEventListener("click", ontoggleModal);
 MovieForm.addEventListener('submit', addCard );
+UpdateBtn.addEventListener('click', UpdateMovie);
